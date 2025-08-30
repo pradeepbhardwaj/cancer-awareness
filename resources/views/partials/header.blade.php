@@ -9,23 +9,30 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="{{ route('home') }}" class="active">Home</a></li>
-          <li class="dropdown"><a href="#"><span>Cancer Types</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="{{ route('home') }}" class="active">{{ __('header.menu_item1') }}</a></li>
+          <li class="dropdown"><a href="#"><span>{{ __('header.menu_item2') }}</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="{{ route('cancer.lung.overview') }}">Lung</a></li>
-              <li><a href="{{ route('cancer.breast.prevention') }}">Breast</a></li>
-              <li><a href="{{ route('cancer.breast.prevention') }}">Cervical</a></li>
-              <li><a href="{{ route('cancer.breast.prevention') }}">Oral</a></li>
+              @foreach(__('header.sub_menu') AS $key => $val)
+              <li><a href="{{ route('cancer.'. $key .'.overview') }}">{{ $val }}</a></li>
+              @endforeach
             </ul>
           </li>
-          <li><a href="{{ route('prevention.guidelines') }}">Research</a></li>
-          <li><a href="{{ route('treatment.guidelines') }}">Grants & Training</a></li>
-          <li><a href="{{ route('contactus') }}">Contact Us</a></li>
+          <li><a href="{{ route('prevention.guidelines') }}">{{ __('header.menu_item3') }}</a></li>
+          <li><a href="{{ route('treatment.guidelines') }}">{{ __('header.menu_item4') }}</a></li>
+          <li><a href="{{ route('contactus') }}">{{ __('header.menu_item5') }}</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted" href="{{ route('faqs') }}">FAQs</a>
+      <!-- <a class="btn-getstarted" href="{{ route('faqs') }}">FAQs</a> -->
+      <form id="form" action="{{ route('language.switch') }}" method="POST">
+        @csrf
+
+        <select class="form-field btn-getstarted" name="langugae" onchange="this.form.submit()">
+          <option {{ app()->getLocale() == 'hi' ? 'selected' : '' }} value="hi">Hindi</option>
+          <option {{ app()->getLocale() == 'en' ? 'selected' : '' }} value="en">English</option>
+        </select>
+      </form>
 
     </div>
 </header>

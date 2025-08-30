@@ -6427,13 +6427,29 @@ section,
     position: sticky;
     width: 200px;
     height: 55vh;
-    background: var(--secondary);
+    background: #f8f9fa;
     color: white;
     transition: all 0.3s ease;
-    z-index: 100;
+    z-index: 1000;
     overflow-y: auto;
     box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
     flex-shrink: 0;
+}
+
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    bottom: 12px;
+    left: 20px;
+    z-index: 1001;
+    background: #0d6efd;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
 .sidebar-header {
@@ -6455,6 +6471,7 @@ section,
 .sidebar ul {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
 .sidebar li {
@@ -6462,7 +6479,7 @@ section,
     margin: 0;
 }
 
-.sidebar a {
+/* .sidebar a {
     display: block;
     color: rgba(0, 0, 0, 0.9);
     padding: 15px 20px;
@@ -6470,6 +6487,29 @@ section,
     transition: all 0.3s;
     border-left: 4px solid transparent;
     font-size: 16px;
+} */
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #495057;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background: #e9ecef;
+    color: #0d6efd;
+    border-left-color: #0d6efd;
+}
+
+.sidebar li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
 }
 
 .sidebar a:hover, .sidebar a.active {
@@ -6502,4 +6542,47 @@ section,
 .sidebar .dropdown-item:hover {
     background: rgba(255, 255, 255, 0.05);
     color: white;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+      position: fixed;
+      left: -250px;
+      top: 0;
+      height: 100%;
+      overflow-y: auto;
+  }
+  
+  .sidebar.active {
+      left: 0;
+  }
+  
+  .sidebar-toggle {
+      display: flex;
+  }
+  
+  .main-content {
+      width: 100% !important;
+  }
+}
+
+.department-details {
+    width: calc(100% - 250px);
+}
+
+@media (max-width: 992px) {
+    .department-details {
+        width: 100%;
+    }
 }

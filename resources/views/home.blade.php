@@ -26,12 +26,12 @@
 </section><!-- /Hero Section -->
 
 <!-- Featured Departments Section -->
-<section id="featured-departments" class="featured-departments section">
+<section id="featured-departments" class="section">
 
     <!-- Section Title -->
     <div class="container section-title" data-aos="fade-up">
-    <h2>What is Cancer?</h2>
-    <p>Understanding the basics in simple terms.</p>
+    <h2>{{ __('home.section1.title') }}</h2>
+    <p>{{ __('home.section1.sub_title') }}</p>
     </div><!-- End Section Title -->
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -42,9 +42,10 @@
         <div class="row align-items-center">
             <div class="col-lg-5 order-lg-1">
             <div class="department-content">
-                <div class="department-category">A Simple Explanation</div>
-                <p class="department-description">Imagine our body is made of tiny building blocks called cells. Normally, these cells grow and divide in an orderly way. Cancer starts when some cells begin to grow out of control, forming a lump called a tumor.</p>
-                <p class="department-description">These abnormal cells can spread to other parts of the body. The good news is, by understanding this, we can learn how to detect it early and treat it effectively.</p>
+                <div class="department-category"><h4>{{ __('home.section1.category') }}</h4></div>
+                @foreach(__('home.section1.description') AS $val)
+                <p class="department-description">{{ $val }}</p>
+                @endforeach
             </div>
             </div>
             <div class="col-lg-7 order-lg-2">
@@ -67,8 +68,8 @@
 
     <!-- Section Title -->
     <div class="container section-title" data-aos="fade-up">
-    <h2>Common Cancers in India</h2>
-    <p>Awareness of the most prevalent types is the first step to prevention.</p>
+    <h2>{{ __('home.section2.title') }}</h2>
+    <p>{{ __('home.section2.sub_title') }}</p>
     </div><!-- End Section Title -->
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -76,85 +77,27 @@
     <div class="services-grid">
         <div class="row g-4">
 
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+        @foreach(__('home.section2.cancer_types') AS $key => $val)
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
             <div class="service-card primary-care featured">
             <div class="service-header">
                 <div class="service-icon">
-                <i class="fas fa-heartbeat"></i>
+                <i class="fas fa-ribbon"></i>
                 </div>
             </div>
             <div class="service-body">
-                <h4>Breast Cancer</h4>
-                <p>Leading cancer among Indian women. Regular self-examinations and screenings are vital.</p>
+                <h4>{{ ucfirst($val['heading']) }}</h4>
+                <p>{{ $val['description'] }}</p>
             </div>
             <div class="service-footer">
-                <a href="service-details.html" class="service-btn">
-                View More
+                <a href="{{ route('cancer.'. $key .'.overview') }}" class="service-btn">
+                {{ app()->getLocale() == 'hi' ? 'अधिक देखें' : 'View More' }}
                 <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
             </div>
         </div>
-
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="service-card specialty-care featured">
-            <div class="service-header">
-                <div class="service-icon">
-                <i class="fas fa-heart"></i>
-                </div>
-            </div>
-            <div class="service-body">
-                <h4>Lung Cancer</h4>
-                <p>Primarily caused by smoking. A persistent cough or breathlessness needs attention.</p>
-            </div>
-            <div class="service-footer">
-                <a href="{{ route('cancer.lung.overview') }}" class="service-btn">
-                View More
-                <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-            </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
-            <div class="service-card diagnostics featured">
-            <div class="service-header">
-                <div class="service-icon">
-                <i class="fas fa-vials"></i>
-                </div>
-            </div>
-            <div class="service-body">
-                <h4>Oral Cancer</h4>
-                <p>Strongly linked to tobacco and gutka use. Look for non-healing ulcers in the mouth.</p>
-            </div>
-            <div class="service-footer">
-                <a href="service-details.html" class="service-btn">
-                View More
-                <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-            </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
-            <div class="service-card diagnostics featured">
-            <div class="service-header">
-                <div class="service-icon">
-                <i class="fas fa-vials"></i>
-                </div>
-            </div>
-            <div class="service-body">
-                <h4>Cervical Cancer</h4>
-                <p>Largely preventable with HPV vaccination and regular Pap tests.</p>
-            </div>
-            <div class="service-footer">
-                <a href="service-details.html" class="service-btn">
-                View More
-                <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-            </div>
-        </div>
+        @endforeach
 
         </div>
     </div>

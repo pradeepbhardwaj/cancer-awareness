@@ -27,7 +27,7 @@
     @include('partials.sidebar')
 
     <!-- Appointmnet Section -->
-    <section id="department-details" class="department-details section p-5">
+    <section id="department-details" class="department-details section p-5 w-100">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
 
             <div class="row gy-4">
@@ -44,7 +44,7 @@
                     <h4>Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.</h4>
                     <p>The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger, and has three lobes. A thin membrane called the pleura surrounds the lungs. Two tubes called bronchi lead from the trachea (windpipe) to the right and left lungs. The bronchi are sometimes also involved in lung cancer. Tiny air sacs called alveoli and small tubes called bronchioles make up the inside of the lungs.</p>
                     
-                    <div class="row department-details">
+                    <div class="row">
                         <div class="col-lg-6">
                             <img loading="lazy" class="img-fluid" src="{{ asset('assets/img/lung-cancer.jpg') }}" alt="Lung Cancer" />
                         </div>
@@ -95,6 +95,7 @@
             </div>
           
         </div><!-- End Process Steps -->
-    </section><!-- /Appointmnet Section -->
+    </section><!-- /Appointmnet Section -->    
+
 </div>
 @endsection

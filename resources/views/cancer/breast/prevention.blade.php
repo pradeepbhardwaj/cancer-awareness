@@ -7,7 +7,7 @@
     <div class="container">
       <div class="row d-flex justify-content-center text-center">
         <div class="col-lg-8">
-          <h1 class="heading-title">Breast Cancer - Prevention Tips</h1>
+          <h1 class="heading-title">Lung Cancer - Prevention</h1>
         </div>
       </div>
     </div>
@@ -16,6 +16,7 @@
     <div class="container">
       <ol>
         <li><a href="{{ route('home') }}">Home</a></li>
+        <li>Lung Cancer</li>
         <li class="current">Prevention</li>
       </ol>
     </div>
@@ -26,19 +27,52 @@
     @include('partials.sidebar')
 
     <!-- Appointmnet Section -->
-    <section id="appointmnet" class="appointmnet section p-5">
+    <section id="department-details" class="department-details section p-5">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
 
             <div class="row gy-4">
 
                 <!-- Appointment Info -->
-                <div class="col-lg-6">
-                    <div class="appointment-info">
-                    <h3>Quick &amp; Easy Online Booking</h3>
-                    <p class="mb-4">Book your appointment in just a few simple steps. Our healthcare professionals are ready to provide you with the best medical care tailored to your needs.</p>
-                    </div>
-                </div><!-- End Appointment Info -->
+                <div class="col-lg-12">
 
+                    <h4>What Is Prevention?</h4>
+                    <p>Cancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.</p>
+                    <p>To prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is called a cancer risk factor; anything that decreases your chance of developing cancer is called a cancer protective factor.</p>
+                    <p>Some risk factors for cancer can be avoided, but many cannot. For example, both smoking and inheriting certain genes are risk factors for some types of cancer, but only smoking can be avoided. Regular exercise and a healthy diet may be protective factors for some types of cancer. Avoiding risk factors and increasing protective factors may lower your risk, but it does not mean that you will not get cancer.</p>
+                    <p>Different ways to prevent cancer are being studied, including:</p>
+
+                    <ul class="my-circle-list">
+                        <li>Avoiding risk factors and increasing protective factors may help prevent lung cancer.</li>
+                        <li>
+                            The following are risk factors for lung cancer:
+                            <ul class="my-circle-list">
+                                <li>Cigarette, cigar, and pipe smoking</li>
+                                <li>Secondhand smoke</li>
+                                <li>Family history</li>
+                                <li>HIV infection</li>
+                                <li>Environmental risk factors</li>
+                                <li>Beta carotene supplements in heavy smokers</li>
+                            </ul>
+                        </li>
+                        <li>
+                            The following are protective factors for lung cancer:
+                            <ul class="my-circle-list">
+                                <li>Not smoking</li>
+                                <li>Quitting smoking</li>
+                                <li>Lower exposure to workplace risk factors</li>
+                                <li>Lower exposure to radon</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4>The following are risk factors for lung cancer:</h4>
+                    <h4>Cigarette, cigar, and pipe smoking</h4>
+                    <p>Tobacco smoking is the most important risk factor for lung cancer. Cigarette, cigar, and pipe smoking all increase the risk of lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women.</p>
+                    <p>Studies have shown that smoking low tar or low nicotine cigarettes does not lower the risk of lung cancer.</p>
+                    <p>Studies also show that the risk of lung cancer from smoking cigarettes increases with the number of cigarettes smoked per day and the number of years smoked. People who smoke have about 20 times the risk of lung cancer compared to those who do not smoke.</p>
+                    
+                    
+                </div><!-- End Appointment Info -->
             </div>
           
         </div><!-- End Process Steps -->
